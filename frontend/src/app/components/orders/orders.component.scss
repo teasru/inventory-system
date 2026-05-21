@@ -1,0 +1,38 @@
+.orders-page { max-width: 1200px; }
+.page-header {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
+  h1 { margin: 0; font-size: 1.6rem; font-weight: 700; color: #1a1a2e; }
+}
+.filter-card {
+  padding: 16px; border-radius: 12px !important; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  .search-field { flex: 2; min-width: 200px; margin-bottom: -1.25em; }
+  .status-filter { width: 160px; margin-bottom: -1.25em; }
+  .count-label { color: #888; font-size: 0.85rem; white-space: nowrap; }
+}
+.loading-center { display: flex; justify-content: center; padding: 60px; }
+.table-card { border-radius: 12px !important; overflow: hidden; }
+.orders-table { width: 100%; }
+code { background: #f0f0f0; padding: 2px 6px; border-radius: 4px; font-size: 0.78rem; }
+.customer-name { font-weight: 600; color: #1a1a2e; }
+.customer-email { font-size: 0.75rem; color: #999; }
+.item-count { font-size: 0.82rem; color: #555; }
+.status-badge {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  &.pending    { background: #fff3e0; color: #e65100; }
+  &.processing { background: #e3f2fd; color: #1565c0; }
+  &.shipped    { background: #f3e5f5; color: #6a1b9a; }
+  &.delivered  { background: #e8f5e9; color: #2e7d32; }
+  &.cancelled  { background: #ffebee; color: #c62828; }
+}
+.expanded-row { background: #f8f4ff !important; }
+.detail-row td { padding: 0 !important; border-bottom: none; }
+.order-detail { padding: 16px 24px; background: #f8f4ff; border-bottom: 2px solid #ede7f6; }
+.items-table {
+  width: 100%; border-collapse: collapse;
+  th, td { padding: 8px 12px; text-align: left; font-size: 0.85rem; }
+  th { color: #888; font-weight: 600; font-size: 0.75rem; text-transform: uppercase; border-bottom: 1px solid #ddd; }
+  tfoot td { border-top: 1px solid #ddd; padding-top: 10px; }
+  .total-label { color: #888; }
+}
+.empty-state { text-align: center; padding: 60px; color: #bbb; mat-icon { font-size: 48px; width: 48px; height: 48px; } p { margin-top: 8px; } }

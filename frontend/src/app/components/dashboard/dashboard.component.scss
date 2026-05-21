@@ -1,0 +1,65 @@
+.dashboard { max-width: 1200px; }
+
+.page-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 24px;
+  h1 { margin: 0; font-size: 1.6rem; font-weight: 700; color: #1a1a2e; }
+}
+
+.loading-center { display: flex; justify-content: center; padding: 80px; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card {
+  padding: 20px;
+  border-radius: 12px !important;
+  border-left: 4px solid transparent;
+  display: flex; flex-direction: column; gap: 4px;
+  mat-icon { font-size: 28px; width: 28px; height: 28px; opacity: 0.7; margin-bottom: 4px; }
+  .kpi-value { font-size: 2rem; font-weight: 800; line-height: 1; }
+  .kpi-label { font-size: 0.8rem; color: #666; font-weight: 500; }
+
+  &.purple { border-left-color: #7c4dff; mat-icon { color: #7c4dff; } .kpi-value { color: #7c4dff; } }
+  &.blue   { border-left-color: #2196f3; mat-icon { color: #2196f3; } .kpi-value { color: #2196f3; } }
+  &.green  { border-left-color: #4caf50; mat-icon { color: #4caf50; } .kpi-value { color: #4caf50; } }
+  &.orange { border-left-color: #ff9800; mat-icon { color: #ff9800; } .kpi-value { color: #ff9800; } }
+  &.yellow { border-left-color: #ffc107; mat-icon { color: #ffc107; } .kpi-value { color: #ffc107; } }
+  &.danger { border-left-color: #f44336 !important; animation: pulse 1.5s infinite; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(244,67,54,0.2); }
+  50% { box-shadow: 0 0 0 6px rgba(244,67,54,0); }
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 16px;
+  margin-bottom: 24px;
+  @media (max-width: 768px) { grid-template-columns: 1fr; }
+}
+
+.chart-card {
+  border-radius: 12px !important;
+  mat-card-title { font-size: 1rem !important; font-weight: 600; }
+  mat-card-content { padding-top: 16px; max-height: 300px; canvas { max-height: 260px; } }
+  .empty-chart { text-align: center; color: #999; padding: 40px; }
+}
+
+.status-table-card { border-radius: 12px !important; }
+.status-table { width: 100%; }
+
+.status-chip {
+  padding: 4px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+  &[data-status="PENDING"]    { background: #fff3e0; color: #e65100; }
+  &[data-status="PROCESSING"] { background: #e3f2fd; color: #1565c0; }
+  &[data-status="SHIPPED"]    { background: #f3e5f5; color: #6a1b9a; }
+  &[data-status="DELIVERED"]  { background: #e8f5e9; color: #2e7d32; }
+  &[data-status="CANCELLED"]  { background: #ffebee; color: #c62828; }
+}

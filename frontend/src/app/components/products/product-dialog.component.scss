@@ -1,0 +1,4 @@
+.product-form { display: flex; flex-direction: column; gap: 4px; padding-top: 8px; }
+.full-width { width: 100%; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+mat-dialog-content { min-width: 400px; max-height: 70vh; }

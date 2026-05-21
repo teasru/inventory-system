@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>Create New Order</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="form" class="order-form">
+    <div class="row-2">
+      <mat-form-field appearance="outline">
+        <mat-label>Customer Name</mat-label>
+        <input matInput formControlName="customerName">
+        <mat-error>Required</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>Email (optional)</mat-label>
+        <input matInput formControlName="customerEmail">
+      </mat-form-field>
+    </div>
+
+    <div class="items-header">
+      <span>Order Items</span>
+      <button mat-stroked-button type="button" (click)="addItem()" [disabled]="saving">
+        <mat-icon>add</mat-icon> Add Item
+      </button>
+    </div>
+
+    <div formArrayName="items">
+      <div *ngFor="let item of items.controls; let i = index" [formGroupName]="i" class="item-row">
+        <mat-form-field appearance="outline" class="product-field">
+          <mat-label>Product</mat-label>
+          <mat-select formControlName="productId">
+            <mat-option *ngFor="let p of products" [value]="p.id">
+              {{ p.name }} — ₹{{ p.price | number:'1.2-2' }} ({{ p.stockQuantity }} in stock)
+            </mat-option>
+          </mat-select>
+          <mat-error>Required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="qty-field">
+          <mat-label>Qty</mat-label>
+          <input matInput type="number" formControlName="quantity" min="1" [max]="getMaxQty(i)">
+        </mat-form-field>
+
+        <button mat-icon-button color="warn" type="button" (click)="removeItem(i)" [disabled]="items.length === 1">
+          <mat-icon>remove_circle_outline</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="order-total">
+      <span>Estimated Total:</span>
+      <strong>₹{{ calcTotal() | number:'1.2-2' }}</strong>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close [disabled]="saving">Cancel</button>
+  <button mat-raised-button color="primary" (click)="save()" [disabled]="form.invalid || saving">
+    <mat-spinner *ngIf="saving" diameter="18" style="display:inline-block;margin-right:6px"></mat-spinner>
+    Place Order
+  </button>
+</mat-dialog-actions>

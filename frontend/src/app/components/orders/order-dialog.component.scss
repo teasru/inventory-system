@@ -1,0 +1,17 @@
+.order-form { padding-top: 8px; }
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.items-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin: 12px 0 8px; font-weight: 600; color: #333;
+}
+.item-row {
+  display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px;
+  .product-field { flex: 1; }
+  .qty-field { width: 90px; }
+}
+.order-total {
+  display: flex; justify-content: flex-end; align-items: center; gap: 12px;
+  margin-top: 12px; padding-top: 12px; border-top: 1px solid #eee;
+  font-size: 1rem; strong { font-size: 1.2rem; color: #7c4dff; }
+}
+mat-dialog-content { min-width: 480px; max-height: 75vh; }

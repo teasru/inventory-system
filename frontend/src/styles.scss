@@ -1,0 +1,14 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Inter', 'Roboto', sans-serif; background: #f5f6fa; }
+
+.snack-error .mdc-snackbar__surface { background: #d32f2f !important; }
+.snack-warn  .mdc-snackbar__surface { background: #e65100 !important; }
+
+.mat-mdc-snack-bar-container { --mdc-snackbar-supporting-text-color: #fff; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #bbb; border-radius: 3px; }
